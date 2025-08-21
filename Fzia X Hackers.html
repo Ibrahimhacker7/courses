@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fzia X Hackers | We Break Limits, Not Rules</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === Global Styles === */
+        :root {
+            --neon-blue: #0ff0fc;
+            --neon-green: #00ff9d;
+            --cyber-purple: #bd00ff;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: rgba(15, 15, 15, 0.7);
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green), var(--cyber-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .section-title .title-decoration {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green), var(--cyber-purple));
+            margin: 0 auto;
+            border-radius: 3px;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.7);
+        }
+
+        .btn-neon {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 10px 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .btn-neon:hover {
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-blue);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+
+        .btn-neon:hover::before {
+            left: 0;
+        }
+
+        /* === Matrix Background Animation === */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        /* === Navigation Bar === */
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.9);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+            background-color: rgba(5, 5, 5, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--neon-green) !important;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .navbar-brand span {
+            color: var(--neon-blue);
+        }
+
+        .navbar-brand::after {
+            content: '_';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .nav-link {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            margin: 0 10px;
+            padding: 5px 15px !important;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-green);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link.active::before {
+            width: 100%;
+            background: var(--neon-blue);
+        }
+
+        .dropdown-menu {
+            background-color: var(--darker-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            border-radius: 0;
+        }
+
+        .dropdown-item {
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            padding: 8px 20px;
+            transition: all 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(0, 255, 157, 0.1);
+            color: var(--neon-green);
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--neon-green);
+            padding: 5px 10px;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(0, 255, 157, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        /* === Hero Section === */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green), var(--cyber-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(0, 255, 157, 0.3), 0 0 20px rgba(0, 255, 157, 0.3);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(0, 255, 157, 0.6), 0 0 30px rgba(0, 255, 157, 0.6), 0 0 45px rgba(0, 255, 157, 0.4);
+            }
+        }
+
+        .hero-slogan {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-btns .btn {
+            margin: 0 10px;
+        }
+
+        .btn-neon-alt {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 10px 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .btn-neon-alt:hover {
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .btn-neon-alt::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-green);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+
+        .btn-neon-alt:hover::before {
+            left: 0;
+        }
+
+        .hero-scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        /* === Search Section === */
+        #search {
+            background-color: var(--darker-bg);
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 25px;
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-green);
+            font-size: 1.2rem;
+        }
+
+        .search-results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .search-suggestions {
+            position: absolute;
+            width: 100%;
+            background: var(--darker-bg);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-top: none;
+            z-index: 100;
+            display: none;
+        }
+
+        .search-suggestion {
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-suggestion:hover {
+            background: rgba(0, 255, 157, 0.1);
+            color: var(--neon-green);
+        }
+
+        .result-item {
+            background-color: var(--card-bg);
+            border-left: 3px solid var(--neon-blue);
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .result-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .result-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* === About Section === */
+        #about {
+            background-color: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 255, 157, 0.3);
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            transition: all 0.7s;
+        }
+
+        .about-card:hover::before {
+            left: 100%;
+        }
+
+        .about-icon {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .about-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* About Modal */
+        .about-modal .modal-content {
+            background-color: var(--darker-bg);
+            border: 1px solid var(--neon-green);
+            border-radius: 0;
+            color: var(--text-primary);
+        }
+
+        .about-modal .modal-header {
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .about-modal .modal-title {
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .about-modal .modal-body img {
+            width: 100%;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .about-modal .btn-close {
+            filter: invert(1);
+        }
+
+        /* === Hack Tools Section === */
+        #tools {
+            background-color: var(--darker-bg);
+            position: relative;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tool-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(189, 0, 255, 0.1);
+            padding: 30px;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(189, 0, 255, 0.2);
+            border-color: rgba(189, 0, 255, 0.3);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(189, 0, 255, 0.1), transparent);
+            transition: all 0.7s;
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--cyber-purple);
+            margin-bottom: 20px;
+        }
+
+        .tool-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--cyber-purple);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .tool-desc {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tool-tag {
+            background-color: rgba(189, 0, 255, 0.1);
+            color: var(--cyber-purple);
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* === Backdoor Portal Section === */
+        #portal {
+            background-color: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portal-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .portal-box {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            padding: 40px;
+            transition: all 0.5s;
+            position: relative;
+        }
+
+        .portal-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 48%, rgba(0, 255, 157, 0.1) 49%, rgba(0, 255, 157, 0.1) 51%, transparent 52%);
+            background-size: 10px 10px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .portal-icon {
+            font-size: 3rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.7; transform: scale(1); }
+        }
+
+        .portal-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .portal-desc {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .portal-input {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            border-radius: 0;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .portal-input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.3);
+        }
+
+        .portal-message {
+            display: none;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 0;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        .portal-message.success {
+            background-color: rgba(0, 255, 157, 0.1);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+        }
+
+        .portal-message.error {
+            background-color: rgba(255, 0, 0, 0.1);
+            color: #ff5555;
+            border: 1px solid #ff5555;
+        }
+
+        .portal-content {
+            display: none;
+            margin-top: 40px;
+            text-align: left;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .portal-secret {
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px dashed var(--neon-green);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .portal-secret-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+
+        .portal-secret-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* === Hidden Page Section === */
+        #hidden-page {
+            background-color: var(--darker-bg);
+            padding: 100px 0;
+            display: none;
+        }
+
+        .hidden-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hidden-icon {
+            font-size: 4rem;
+            color: var(--neon-green);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        .hidden-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .hidden-subtitle {
+            color: var(--neon-green);
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .hidden-text {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .hidden-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .hidden-feature {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .hidden-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 157, 0.2);
+            border-color: var(--neon-green);
+        }
+
+        .hidden-feature-icon {
+            font-size: 2rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+
+        .hidden-feature-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .hidden-feature-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* === Developer Section === */
+        #developer {
+            background-color: var(--darker-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .developer-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .developer-photo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .developer-photo img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 5px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
+            transition: all 0.5s;
+        }
+
+        .developer-photo img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.5);
+        }
+
+        .developer-info {
+            flex: 1;
+        }
+
+        .developer-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        .developer-bio {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .developer-bio p {
+            margin-bottom: 15px;
+        }
+
+        .developer-skills {
+            margin-bottom: 30px;
+        }
+
+        .skills-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-item {
+            width: 60px;
+            height: 60px;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .skill-item img {
+            max-width: 80%;
+            max-height: 80%;
+            filter: grayscale(100%) brightness(0.8);
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+            border-color: var(--neon-green);
+        }
+
+        .skill-item:hover img {
+            filter: grayscale(0%) brightness(1);
+        }
+
+        .developer-contacts {
+            margin-top: 30px;
+        }
+
+        .contacts-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contacts-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 5px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-link i {
+            margin-right: 10px;
+            color: var(--neon-green);
+        }
+
+        .contact-link:hover {
+            background-color: rgba(0, 255, 157, 0.1);
+            border-color: var(--neon-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.2);
+        }
+
+        /* === Contact Section === */
+        #contact {
+            background-color: var(--darker-bg);
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 157, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        .form-control {
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            border-radius: 0;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            background-color: rgba(30, 30, 30, 0.8);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+            color: var(--text-primary);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-label {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            transition: all 0.3s;
+            pointer-events: none;
+            background-color: rgba(20, 20, 20, 0.8);
+            padding: 0 5px;
+        }
+
+        .form-control:focus + .form-label,
+        .form-control:not(:placeholder-shown) + .form-label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: var(--neon-green);
+            background-color: var(--card-bg);
+        }
+
+        .contact-map {
+            height: 100%;
+            min-height: 300px;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(0%) contrast(120%) brightness(0.7);
+        }
+
+        .contact-info {
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-icon {
+            background-color: var(--neon-green);
+            color: var(--dark-bg);
+            transform: rotate(10deg);
+        }
+
+        .contact-text h5 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .contact-text p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--neon-green);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+
+        /* === Footer === */
+        #footer {
+            background-color: var(--darker-bg);
+            padding: 80px 0 30px;
+            position: relative;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-green), var(--cyber-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .footer-about {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .footer-links a::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+            padding-left: 20px;
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            left: 5px;
+        }
+
+        .footer-newsletter h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-form {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(20, 20, 20, 0.8);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+        }
+
+        .newsletter-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--neon-green);
+            color: var(--dark-bg);
+            border: none;
+            padding: 7px 15px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--neon-blue);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 255, 157, 0.1);
+            border: 1px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            transition: all 0.3s;
+            text-decoration: none;
+            border-radius: 50%;
+        }
+
+        .footer-social a:hover {
+            background-color: var(--neon-green);
+            color: var(--dark-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+            text-align: center;
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--neon-blue);
+            color: var(--dark-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--neon-green);
+            transform: translateY(-5px);
+        }
+
+        /* === Animations === */
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+        }
+
+        .slide-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .slide-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .slide-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-in-out;
+        }
+
+        .slide-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Highlight animation for search results */
+        .highlight {
+            animation: highlight 2s;
+        }
+
+        @keyframes highlight {
+            0% { background-color: rgba(0, 255, 157, 0); }
+            20% { background-color: rgba(0, 255, 157, 0.3); }
+            100% { background-color: rgba(0, 255, 157, 0); }
+        }
+
+        /* === Responsive Styles === */
+        @media (max-width: 1199.98px) {
+            .hero-logo {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            section {
+                padding: 80px 0;
+            }
+
+            .hero-logo {
+                font-size: 3.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .developer-container {
+                flex-direction: column;
+            }
+
+            .developer-photo, .developer-info {
+                flex: none;
+                width: 100%;
+            }
+
+            .developer-photo {
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero-logo {
+                font-size: 3rem;
+                letter-spacing: 3px;
+            }
+
+            .hero-slogan {
+                font-size: 1.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .about-card, .tool-card {
+                padding: 20px;
+            }
+
+            .portal-box {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            section {
+                padding: 50px 0;
+            }
+
+            .hero-logo {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-slogan {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-btns .btn {
+                margin: 5px;
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .search-input, .portal-input {
+                padding: 12px 15px;
+                font-size: 1rem;
+            }
+
+            .contact-link {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Matrix Background Animation -->
+    <canvas id="matrix" class="matrix-bg"></canvas>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="https://maps.app.goo.gl/QdYDJo2foQSgWajz5?g_st=ac">Fzia<span>X</span>Hackers</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#search">Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#tools">All Tools</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#tools">Penetration</a></li>
+                            <li><a class="dropdown-item" href="#tools">Forensics</a></li>
+                            <li><a class="dropdown-item" href="#tools">Cryptography</a></li>
+                            <li><a class="dropdown-item" href="#tools">Kali Linux</a></li>
+                            <li><a class="dropdown-item" href="#tools">Wireshark</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portal">Portal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-logo">Fzia X Hackers</h1>
+                <p class="hero-slogan">We Break Limits, Not Rules</p>
+                <div class="hero-btns">
+                    <a href="#about" class="btn btn-neon">Explore</a>
+                    <a href="#portal" class="btn btn-neon-alt">Join Us</a>
+                </div>
+            </div>
+            <a href="#search" class="hero-scroll-down">Scroll Down</a>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search" class="slide-up">
+        <div class="container">
+            <div class="section-title">
+                <h2>Knowledge Base</h2>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" class="search-input form-control" placeholder="Search our knowledge base..." id="searchInput">
+                    <i class="fas fa-search search-icon"></i>
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <div class="search-suggestion" data-target="about">Our Values</div>
+                        <div class="search-suggestion" data-target="tools">Bug Hunter</div>
+                        <div class="search-suggestion" data-target="tools">Kali Linux</div>
+                        <div class="search-suggestion" data-target="tools">Wireshark</div>
+                        <div class="search-suggestion" data-target="developer">Developer</div>
+                    </div>
+                </div>
+                <div class="search-results">
+                    <div class="result-item">
+                        <h4 class="result-title">Advanced Penetration Testing</h4>
+                        <p class="result-desc">Learn advanced techniques for penetration testing and vulnerability assessment in modern networks.</p>
+                    </div>
+                    <div class="result-item">
+                        <h4 class="result-title">Cryptography Fundamentals</h4>
+                        <p class="result-desc">Understand the core principles of cryptography and how to implement secure communication channels.</p>
+                    </div>
+                    <div class="result-item">
+                        <h4 class="result-title">Reverse Engineering</h4>
+                        <p class="result-desc">Master the art of reverse engineering software and malware analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 slide-left">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3 class="about-title">Our Mission</h3>
+                        <p class="about-text">To push the boundaries of cybersecurity research while maintaining the highest ethical standards. We believe in using our skills to protect, not exploit.</p>
+                        <button class="btn btn-neon" style="padding: 8px 15px; font-size: 0.8rem;" data-bs-toggle="modal" data-bs-target="#missionModal">Read More</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 slide-up">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="about-title">Our Community</h3>
+                        <p class="about-text">A global network of security researchers, ethical hackers, and technology enthusiasts dedicated to knowledge sharing and collaborative growth.</p>
+                        <button class="btn btn-neon" style="padding: 8px 15px; font-size: 0.8rem;" data-bs-toggle="modal" data-bs-target="#communityModal">Read More</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 slide-right">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="about-title">Our Values</h3>
+                        <p class="about-text">Integrity, innovation, and responsibility guide everything we do. We believe in transparency, accountability, and the power of technology for good.</p>
+                        <button class="btn btn-neon" style="padding: 8px 15px; font-size: 0.8rem;" data-bs-toggle="modal" data-bs-target="#valuesModal">Read More</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="slide-up">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <div class="title-decoration"></div>
+            </div>
+            
+            <div class="row">
+                <!-- Cyber Security Courses -->
+                <div class="col-lg-6 mb-4 slide-left">
+                    <div class="course-category-card">
+                        <div class="course-category-header">
+                            <div class="course-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="course-category-title">💻 Cyber Security</h3>
+                        </div>
+                        <div class="course-list">
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Basics of Cyber Security</h4>
+                                    <p class="course-item-desc">Learn the fundamentals of cybersecurity and how to protect digital assets.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-user-secret"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Ethical Hacking</h4>
+                                    <p class="course-item-desc">Master the art of ethical hacking and penetration testing.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-bug"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Penetration Testing</h4>
+                                    <p class="course-item-desc">Learn advanced penetration testing techniques.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Network Security</h4>
+                                    <p class="course-item-desc">Secure networks against cyber threats and attacks.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-virus"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Malware Analysis</h4>
+                                    <p class="course-item-desc">Analyze and reverse engineer malicious software.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Digital Forensics</h4>
+                                    <p class="course-item-desc">Investigate cyber crimes and recover digital evidence.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-binoculars"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">OSINT Techniques</h4>
+                                    <p class="course-item-desc">Master Open Source Intelligence gathering methods.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Security Tools</h4>
+                                    <p class="course-item-desc">Kali Linux, Wireshark, Burp Suite, and more.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Front-End Development Courses -->
+                <div class="col-lg-6 mb-4 slide-right">
+                    <div class="course-category-card">
+                        <div class="course-category-header">
+                            <div class="course-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="course-category-title">🌐 Front-End Development</h3>
+                        </div>
+                        <div class="course-list">
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fab fa-html5"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">HTML5</h4>
+                                    <p class="course-item-desc">Master the structure of modern web pages.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fab fa-css3-alt"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">CSS3</h4>
+                                    <p class="course-item-desc">Style your websites with advanced CSS techniques.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fab fa-js"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">JavaScript</h4>
+                                    <p class="course-item-desc">Add interactivity to your websites.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Responsive Design</h4>
+                                    <p class="course-item-desc">Create websites that work on all devices.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fab fa-react"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Front-End Frameworks</h4>
+                                    <p class="course-item-desc">React, Vue.js and modern JavaScript frameworks.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">UI/UX Principles</h4>
+                                    <p class="course-item-desc">Design user-friendly and beautiful interfaces.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Animations & Interactions</h4>
+                                    <p class="course-item-desc">Create engaging animations and micro-interactions.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                            
+                            <div class="course-item">
+                                <div class="course-item-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div class="course-item-content">
+                                    <h4 class="course-item-title">Design Tools</h4>
+                                    <p class="course-item-desc">Figma, Canva, TailwindCSS and more.</p>
+                                </div>
+                                <a href="#" class="course-item-btn btn-neon">Enroll</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-neon-alt" style="padding: 12px 30px; font-size: 1.1rem;">
+                    <i class="fas fa-graduation-cap me-2"></i> View All Courses
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Courses Section Styles */
+        #courses {
+            background-color: var(--darker-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-category-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.5s;
+        }
+        
+        .course-category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 157, 0.2);
+            border-color: rgba(0, 255, 157, 0.3);
+        }
+        
+        .course-category-header {
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.1), rgba(0, 0, 0, 0));
+            border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .course-icon {
+            font-size: 1.8rem;
+            color: var(--neon-green);
+        }
+        
+        .course-category-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .course-list {
+            padding: 15px;
+        }
+        
+        .course-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: rgba(20, 20, 20, 0.5);
+            border-left: 3px solid var(--neon-green);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-item:hover {
+            transform: translateX(10px);
+            background-color: rgba(0, 255, 157, 0.05);
+        }
+        
+        .course-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            transition: all 0.7s;
+        }
+        
+        .course-item:hover::before {
+            left: 100%;
+        }
+        
+        .course-item-icon {
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            margin-right: 15px;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .course-item-content {
+            flex: 1;
+        }
+        
+        .course-item-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .course-item-desc {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+        
+        .course-item-btn {
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 767.98px) {
+            .course-category-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+            
+            .course-icon {
+                margin-bottom: 10px;
+            }
+            
+            .course-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .course-item-btn {
+                margin-left: 0;
+                margin-top: 10px;
+                align-self: flex-end;
+            }
+        }
+        /* أضف هذا الكود في أي مكان بملف الـ CSS */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+
+        .portal-message {
+            display: block;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease-out;
+            margin: 10px 0 0;
+            padding: 0;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+        }
+
+        .portal-message.show {
+            opacity: 1;
+            max-height: 100px;
+            padding: 8px 0;
+        }
+
+        .portal-message.success {
+            color: #00ff9d !important;
+            text-shadow: 0 0 8px rgba(0, 255, 157, 0.4);
+        }
+
+        .portal-message.error {
+            color: #ff073a !important;
+            text-shadow: 0 0 8px rgba(255, 7, 58, 0.4);
+        }
+    </style>
+
+    <script>
+        // Course item hover effect
+        document.querySelectorAll('.course-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.borderLeftColor = getComputedStyle(document.documentElement).getPropertyValue('--cyber-purple').trim();
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.borderLeftColor = getComputedStyle(document.documentElement).getPropertyValue('--neon-green').trim();
+            });
+        });
+        
+        // Enroll button click effect
+        document.querySelectorAll('.course-item-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const courseTitle = this.closest('.course-item').querySelector('.course-item-title').textContent;
+                
+                // Create a temporary element for the animation
+                const tempBtn = document.createElement('div');
+                tempBtn.innerHTML = this.innerHTML;
+                tempBtn.style.position = 'fixed';
+                tempBtn.style.top = this.getBoundingClientRect().top + 'px';
+                tempBtn.style.left = this.getBoundingClientRect().left + 'px';
+                tempBtn.style.zIndex = '9999';
+                tempBtn.style.pointerEvents = 'none';
+                tempBtn.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+                tempBtn.className = this.className;
+                
+                document.body.appendChild(tempBtn);
+                
+                // Animate the button
+                setTimeout(() => {
+                    tempBtn.style.top = '20px';
+                    tempBtn.style.right = '20px';
+                    tempBtn.style.left = 'auto';
+                    tempBtn.style.transform = 'scale(0.5)';
+                    tempBtn.style.opacity = '0';
+                }, 10);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    tempBtn.remove();
+                    
+                    // Show success message
+                    const portalMessage = document.getElementById('portal-message');
+                    if (portalMessage) {
+                        portalMessage.textContent = `You've enrolled in ${courseTitle}! Check your email for details.`;
+                        portalMessage.className = 'portal-message success';
+                        portalMessage.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            portalMessage.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        alert(`You've enrolled in ${courseTitle}! Check your email for details.`);
+                    }
+                }, 600);
+            });
+        });
+    </script>
+
+    <!-- About Modals -->
+    <div class="modal fade about-modal" id="missionModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Our Mission</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mission">
+                    <p>At Fzia X Hackers, our mission is to redefine the boundaries of cybersecurity through ethical research and innovation. We are committed to:</p>
+                    <ul>
+                        <li>Developing cutting-edge security solutions that protect digital infrastructure</li>
+                        <li>Educating the next generation of ethical hackers through comprehensive training programs</li>
+                        <li>Conducting responsible vulnerability research to strengthen global cybersecurity</li>
+                        <li>Promoting transparency and accountability in the digital realm</li>
+                    </ul>
+                    <p>We operate under a strict code of ethics, ensuring our work always benefits the greater good of the digital community.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-neon" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade about-modal" id="communityModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Our Community</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Community">
+                    <p>The Fzia X Hackers community is a vibrant ecosystem of security professionals, researchers, and enthusiasts from around the globe. Our community features:</p>
+                    <ul>
+                        <li>Over 10,000 active members across 50+ countries</li>
+                        <li>Weekly knowledge-sharing sessions and workshops</li>
+                        <li>Annual global hacking competitions with $100,000+ in prizes</li>
+                        <li>Mentorship programs connecting beginners with industry experts</li>
+                        <li>Collaborative research projects with leading tech companies</li>
+                    </ul>
+                    <p>We believe that cybersecurity is a team sport, and our community is proof that collaboration leads to stronger security for all.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-neon" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade about-modal" id="valuesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Our Values</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Values">
+                    <p>Our core values are the foundation of everything we do at Fzia X Hackers:</p>
+                    <ul>
+                        <li><strong>Integrity:</strong> We maintain the highest ethical standards in all our activities</li>
+                        <li><strong>Innovation:</strong> We constantly push boundaries to develop novel security solutions</li>
+                        <li><strong>Responsibility:</strong> We use our skills to protect, never to harm</li>
+                        <li><strong>Transparency:</strong> We believe in open communication and accountability</li>
+                        <li><strong>Collaboration:</strong> We know that teamwork leads to better security</li>
+                        <li><strong>Education:</strong> We're committed to sharing knowledge and empowering others</li>
+                    </ul>
+                    <p>These values guide our decisions, shape our culture, and ensure we remain trusted leaders in the cybersecurity community.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-neon" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hack Tools Section -->
+    <section id="tools">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hack Tools</h2>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card slide-left">
+                    <div class="tool-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <h3 class="tool-title">CyberScan</h3>
+                    <p class="tool-desc">Advanced network scanning tool with vulnerability detection and exploitation framework.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">Network</span>
+                        <span class="tool-tag">Penetration</span>
+                        <span class="tool-tag">Security</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-up">
+                    <div class="tool-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h3 class="tool-title">HashCracker</h3>
+                    <p class="tool-desc">Powerful hash cracking utility supporting multiple algorithms and distributed computing.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">Crypto</span>
+                        <span class="tool-tag">Brute Force</span>
+                        <span class="tool-tag">Security</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-right">
+                    <div class="tool-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3 class="tool-title">BugHunter</h3>
+                    <p class="tool-desc">Automated vulnerability scanner for web applications with advanced exploitation modules.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">Web</span>
+                        <span class="tool-tag">Scanner</span>
+                        <span class="tool-tag">Exploit</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-left">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="tool-title">CodeBreaker</h3>
+                    <p class="tool-desc">Reverse engineering toolkit with disassembler, debugger, and decompiler capabilities.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">RE</span>
+                        <span class="tool-tag">Debugging</span>
+                        <span class="tool-tag">Analysis</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-up">
+                    <div class="tool-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="tool-title">PacketForge</h3>
+                    <p class="tool-desc">Custom packet crafting and network traffic analysis tool for penetration testing.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">Network</span>
+                        <span class="tool-tag">Sniffing</span>
+                        <span class="tool-tag">Spoofing</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-right">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 class="tool-title">StealthMode</h3>
+                    <p class="tool-desc">Advanced anonymity toolkit with VPN, proxy chaining, and traffic obfuscation.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">Privacy</span>
+                        <span class="tool-tag">Anonymity</span>
+                        <span class="tool-tag">Security</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-left">
+                    <div class="tool-icon">
+                        <i class="fab fa-linux"></i>
+                    </div>
+                    <h3 class="tool-title">Kali Linux</h3>
+                    <p class="tool-desc">The most advanced penetration testing distribution with hundreds of security tools.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">OS</span>
+                        <span class="tool-tag">Penetration</span>
+                        <span class="tool-tag">Security</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+                <div class="tool-card slide-up">
+                    <div class="tool-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3 class="tool-title">Cracks / RATs</h3>
+                    <p class="tool-desc">Remote administration tools for ethical security testing and vulnerability research.</p>
+                    <div class="tool-tags">
+                        <span class="tool-tag">Remote</span>
+                        <span class="tool-tag">Administration</span>
+                        <span class="tool-tag">Security</span>
+                    </div>
+                    <button class="btn btn-neon w-100 mt-3" style="margin-top: auto;">Enter Tool</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backdoor Portal Section -->
+    <section id="portal">
+        <div class="container">
+            <div class="portal-container">
+                <div class="portal-box">
+                    <div class="portal-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3 class="portal-title">Backdoor Portal</h3>
+                    <p class="portal-desc">Access restricted content by entering the correct passphrase. Unauthorized access is strictly prohibited.</p>
+                    <input type="password" class="portal-input form-control" placeholder="Enter passphrase..." id="portalInput">
+                    <button id="portal-submit" class="btn btn-neon w-100">Authenticate</button>
+                    <div id="portal-message" class="portal-message"></div>
+                    <div id="portal-content" class="portal-content">
+                        <div class="portal-secret">
+                            <h4 class="portal-secret-title">Welcome Again</h4>
+                            <p class="portal-secret-text">You've successfully accessed the restricted portal. Here you'll find advanced tools, private forums, and exclusive research materials. Remember - with great power comes great responsibility. All activities are logged and monitored.</p>
+                        </div>
+                        <div class="portal-secret">
+                            <h4 class="portal-secret-title">Upcoming Events</h4>
+                            <p class="portal-secret-text">- Zero-Day Exploit Workshop: June 15<br>- CTF Competition: July 2-4<br>- Secure Coding Bootcamp: August 10-12</p>
+                        </div>
+                        <div class="portal-secret">
+                            <h4 class="portal-secret-title">New Resources</h4>
+                            <p class="portal-secret-text">- Advanced Persistent Threat Analysis v3.2<br>- Quantum Cryptography Research Papers<br>- Custom Firmware Toolkit for IoT Devices</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hidden Page Section -->
+    <section id="hidden-page">
+        <div class="container">
+            <div class="hidden-content">
+                <div class="hidden-icon">
+                    <i class="fas fa-unlock"></i>
+                </div>
+                <h2 class="hidden-title">Welcome to the Hidden Page</h2>
+                <p class="hidden-subtitle">You've successfully unlocked the secret content!</p>
+                <p class="hidden-text">This area contains exclusive resources, tools, and information available only to verified members of Fzia X Hackers. Explore the advanced features and make the most of your access.</p>
+                
+                <div class="hidden-features">
+                    <div class="hidden-feature">
+                        <div class="hidden-feature-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4 class="hidden-feature-title">Advanced Tools</h4>
+                        <p class="hidden-feature-desc">Access our premium hacking tools and utilities not available to the public.</p>
+                    </div>
+                    
+                    <div class="hidden-feature">
+                        <div class="hidden-feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4 class="hidden-feature-title">Exclusive Tutorials</h4>
+                        <p class="hidden-feature-desc">Learn advanced techniques with our member-only tutorials and guides.</p>
+                    </div>
+                    
+                    <div class="hidden-feature">
+                        <div class="hidden-feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="hidden-feature-title">Private Community</h4>
+                        <p class="hidden-feature-desc">Connect with other elite hackers in our private forums and discussion groups.</p>
+                    </div>
+                    
+                    <div class="hidden-feature">
+                        <div class="hidden-feature-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h4 class="hidden-feature-title">Research Papers</h4>
+                        <p class="hidden-feature-desc">Get early access to cutting-edge cybersecurity research and findings.</p>
+                    </div>
+                </div>
+                
+                <a href="#portal" class="btn btn-neon mt-5">Back to Portal</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section id="developer" class="fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>Eng. Ibrahim Salah</h2>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="developer-container">
+                <div class="developer-photo slide-left">
+                    <img src="https://i.supaimg.com/c1471e05-8406-4970-8386-0850f82c0220.jpg" alt="Ibrahim Salah" class="img-fluid">
+                </div>
+                <div class="developer-info slide-right">
+                    <h3 class="developer-title">About The Developer</h3>
+                    <div class="developer-bio">
+                        <p>I am a Cybersecurity student. I developed this website to help people learn about ethical hacking, protect themselves from cyber threats, and understand how to become ethical hackers.</p>
+                        <p>I also work as a web developer and use languages like Python, JavaScript, HTML, and CSS to create secure and innovative web applications.</p>
+                    </div>
+                    <div class="developer-skills">
+                        <h4 class="skills-title">Technical Skills</h4>
+                        <div class="skills-list">
+                            <div class="skill-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                            </div>
+                            <div class="skill-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                            </div>
+                            <div class="skill-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                            </div>
+                            <div class="skill-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                            </div>
+                            <div class="skill-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap">
+                            </div>
+                            <div class="skill-item">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="Linux">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="developer-contacts">
+                        <h4 class="contacts-title">Contact Me</h4>
+                        <div class="contacts-list">
+                            <a href="https://www.instagram.com/ibrahim_ssalah?igsh=aTg1aXRmODZtdWdt" class="contact-link" target="_blank">
+                                <i class="fab fa-instagram fa-fw"></i> Instagram
+                            </a>
+                            <a href="https://www.facebook.com/share/16n6khHdUo/" class="contact-link" target="_blank">
+                                <i class="fab fa-facebook-f fa-fw"></i> Facebook
+                            </a>
+                            <a href="https://wa.me/201112472715" class="contact-link" target="_blank">
+                                <i class="fab fa-whatsapp fa-fw"></i> WhatsApp
+                            </a>
+                            <a href="https://t.me/ibrahim_ssalah" class="contact-link" target="_blank">
+                                <i class="fab fa-telegram-plane fa-fw"></i> Telegram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <div class="title-decoration"></div>
+            </div>
+            <div class="contact-container">
+                <div class="row">
+                    <div class="col-lg-6 mb-4 mb-lg-0 slide-left">
+                        <div class="contact-form">
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="name" placeholder=" ">
+                                    <label for="name" class="form-label">Your Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control" id="email" placeholder=" ">
+                                    <label for="email" class="form-label">Email Address</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="subject" placeholder=" ">
+                                    <label for="subject" class="form-label">Subject</label>
+                                </div>
+                                <div class="form-group">
+                                    <textarea class="form-control" id="message" placeholder=" "></textarea>
+                                    <label for="message" class="form-label">Message</label>
+                                </div>
+                                <button type="submit" class="btn btn-neon">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 slide-right">
+                        <div class="contact-map">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13648.30761845696!2d31.37886046977539!3d31.04175320000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f79dd4f05f7d19%3A0x910b6181df1a412c!2sMansoura%2C%20Dakahlia%20Governorate%2C%20Egypt!5e0!3m2!1sen!2sus!4v1711234567890!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h5>Mansoura</h5>
+                                    <p>350 5th Ave, New York, NY 10118</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h5>Email</h5>
+                                    <p>contact@fziaxhackers.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div class="contact-text">
+                                    <h5>Phone</h5>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-telegram-plane"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0 fade-in">
+                    <h3 class="footer-logo">Fzia X Hackers</h3>
+                    <p class="footer-about">We are a collective of cybersecurity experts and ethical hackers dedicated to advancing digital security through research, education, and innovation.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0 fade-in">
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#hero">Home</a></li>
+                            <li><a href="#search">Search</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#tools">Tools</a></li>
+                            <li><a href="#portal">Portal</a></li>
+                            <li><a href="#developer">Developer</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0 fade-in">
+                    <div class="footer-links">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Tutorials</a></li>
+                            <li><a href="#">Whitepapers</a></li>
+                            <li><a href="#">Tools</a></li>
+                            <li><a href="#">Forums</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 fade-in">
+                    <div class="footer-newsletter">
+                        <h4>Newsletter</h4>
+                        <p>Subscribe to our newsletter for the latest updates and security alerts.</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <input type="email" class="newsletter-input form-control" placeholder="Your email address">
+                            <button type="submit" class="newsletter-btn">Subscribe</button>
+                        </form>
+                        <div id="newsletter-message" style="display:none; color: var(--neon-green); font-size: 0.9rem; margin-top: 10px;">
+                            Thank you for subscribing! We will contact you soon.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2023 Fzia X Hackers. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- Main Script -->
+    <script>
+        // Matrix Background Animation
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        const symbols = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~';
+
+        const alphabet = katakana + latin + nums + symbols;
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = [];
+
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0ff0fc';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(draw, 30);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Back to Top Button
+            const backToTop = document.querySelector('.back-to-top');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+
+        // Back to Top Button
+        document.querySelector('.back-to-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth Scrolling for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Add highlight animation to target section
+                target.classList.add('highlight');
+                setTimeout(() => {
+                    target.classList.remove('highlight');
+                }, 2000);
+            });
+        });
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchSuggestions = document.getElementById('searchSuggestions');
+        const suggestionItems = document.querySelectorAll('.search-suggestion');
+
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            if (searchTerm.length > 0) {
+                searchSuggestions.style.display = 'block';
+                
+                suggestionItems.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            } else {
+                searchSuggestions.style.display = 'none';
+            }
+        });
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target !== searchInput) {
+                searchSuggestions.style.display = 'none';
+            }
+        });
+
+        // Handle suggestion clicks
+        suggestionItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetId = item.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                
+                searchInput.value = item.textContent;
+                searchSuggestions.style.display = 'none';
+                
+                targetSection.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Add highlight animation
+                targetSection.classList.add('highlight');
+                setTimeout(() => {
+                    targetSection.classList.remove('highlight');
+                }, 2000);
+            });
+        });
+
+        // Backdoor Portal Authentication
+        const portalInput = document.querySelector('.portal-input');
+        const portalBtn = document.getElementById('portal-submit');
+        const portalMessage = document.getElementById('portal-message');
+        const portalContent = document.getElementById('portal-content');
+        const hiddenPage = document.getElementById('hidden-page');
+
+        function checkPassword() {
+            if (portalInput.value === 'HackTheBox7') {
+                // Show success message
+                portalMessage.textContent = "Welcome, hacker! You have successfully unlocked your hidden page.";
+                portalMessage.className = 'portal-message success show';
+                
+                // Style the input to show success
+                portalInput.style.borderColor = "var(--neon-green)";
+                portalInput.style.boxShadow = "0 0 20px var(--neon-green)";
+                
+                // Show the hidden content
+                portalContent.style.display = "block";
+                
+                // Redirect to hidden page after a delay
+                setTimeout(() => {
+                    // Hide the portal section
+                    document.getElementById('portal').style.display = 'none';
+                    
+                    // Show the hidden page
+                    hiddenPage.style.display = 'block';
+                    
+                    // Scroll to the hidden page
+                    hiddenPage.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }, 2000);
+            } else {
+                // Show error message
+                portalMessage.textContent = "Access Denied: Incorrect Password.";
+                portalMessage.className = 'portal-message error show';
+                
+                // Style the input to show error
+                portalInput.style.borderColor = "#ff5555";
+                portalInput.style.boxShadow = "0 0 20px rgba(255, 85, 85, 0.5)";
+                portalInput.value = "";
+                
+                // Add shake animation to input
+                portalInput.style.animation = "shake 0.5s";
+                setTimeout(() => {
+                    portalInput.style.animation = "";
+                }, 500);
+            }
+        }
+
+        portalBtn.addEventListener('click', checkPassword);
+        portalInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // Contact Form Validation
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && subject && message) {
+                alert('Message sent successfully! We will get back to you soon.');
+                contactForm.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Newsletter Form
+        const newsletterForm = document.getElementById('newsletterForm');
+        const newsletterInput = document.querySelector('.newsletter-input');
+        const newsletterMessage = document.getElementById('newsletter-message');
+        
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (newsletterInput.value) {
+                newsletterMessage.style.display = 'block';
+                newsletterInput.value = '';
+                setTimeout(() => {
+                    newsletterMessage.style.display = 'none';
+                }, 5000);
+            } else {
+                alert('Please enter your email address.');
+            }
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide-up, .slide-left, .slide-right, .fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initialize tooltips
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    </script>
+</body>
+</html>
